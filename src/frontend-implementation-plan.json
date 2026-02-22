@@ -1,0 +1,161 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Smart Document Store Frontend Implementation",
+  "requirements": [
+    {
+      "id": "REQ-2",
+      "summary": "Create document upload interface with file size validation and progress indication",
+      "acceptanceCriteria": [
+        "Users can upload documents through the UI",
+        "File size is validated before upload",
+        "Upload progress is displayed to users",
+        "Clear feedback is provided on successful upload or errors"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/DocumentUpload.tsx",
+          "operation": "create",
+          "description": "Create document upload component with drag-and-drop support, file size validation (max 10MB), and upload progress display. Use the blob-storage component's ExternalBlob.fromBytes() and withUploadProgress() methods to handle file upload with progress tracking. Verify the component's usage instructions before implementing. Component calls backend.addDocument() to store uploaded documents."
+        },
+        {
+          "path": "frontend/src/hooks/useDocumentUpload.ts",
+          "operation": "create",
+          "description": "Create custom hook for document upload logic including file validation, ExternalBlob creation from file bytes, progress tracking state, error handling, and backend integration. Use blob-storage component's ExternalBlob class to convert files to blobs with upload progress callbacks."
+        },
+        {
+          "path": "frontend/src/pages/Upload.tsx",
+          "operation": "create",
+          "description": "Create upload page that renders DocumentUpload component with success/error feedback UI and navigation back to document list after successful upload."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route for /upload page to enable navigation to the document upload interface."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Build document listing view with search and filtering capabilities",
+      "acceptanceCriteria": [
+        "All stored documents are displayed in a list or grid view",
+        "Users can search documents by name or metadata",
+        "Basic filtering options are available",
+        "Document metadata (name, size, upload date) is visible"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/DocumentList.tsx",
+          "operation": "create",
+          "description": "Create document list component displaying documents in a grid layout with document cards showing name, size, and download button. Includes search input for filtering by document name and sort options (name, size). Fetches documents from backend.getAllDocuments()."
+        },
+        {
+          "path": "frontend/src/components/DocumentCard.tsx",
+          "operation": "create",
+          "description": "Create document card component displaying individual document metadata (name, formatted file size) with download action button. Include the generated image at frontend/public/assets/generated/document-icon.dim_128x128.png as the document icon visual."
+        },
+        {
+          "path": "frontend/src/hooks/useDocuments.ts",
+          "operation": "create",
+          "description": "Create custom hook for fetching and managing document list state, including loading state, error handling, and data refresh capability. Calls backend.getAllDocuments() to retrieve documents."
+        },
+        {
+          "path": "frontend/src/pages/Documents.tsx",
+          "operation": "create",
+          "description": "Create documents page that renders DocumentList component with header and navigation to upload page."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route for /documents page and set it as the default home route to display the document listing interface."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Implement document retrieval and download functionality",
+      "acceptanceCriteria": [
+        "Users can retrieve and download stored documents",
+        "Downloaded documents maintain original format and integrity",
+        "Backend efficiently serves document data without memory issues"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useDocumentDownload.ts",
+          "operation": "create",
+          "description": "Create custom hook for document download functionality. Retrieves document by ID using backend.getDocument(), then uses blob-storage component's ExternalBlob.getBytes() method to fetch file content and trigger browser download with original filename. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/DocumentCard.tsx",
+          "operation": "modify",
+          "description": "Add download button that uses useDocumentDownload hook to enable document retrieval and download when clicked."
+        },
+        {
+          "path": "frontend/src/utils/fileHelpers.ts",
+          "operation": "create",
+          "description": "Create utility functions for file operations including formatFileSize for human-readable size display and triggerDownload for initiating browser file downloads with proper MIME types."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Add storage monitoring dashboard showing current usage and available capacity",
+      "acceptanceCriteria": [
+        "Dashboard displays current storage usage percentage",
+        "Available storage capacity is clearly shown",
+        "Visual indicators warn when approaching storage limits",
+        "Backend provides accurate storage metrics"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/StorageDashboard.tsx",
+          "operation": "create",
+          "description": "Create storage dashboard component displaying current storage usage, available capacity, and usage percentage with visual progress bar. Shows warning when usage exceeds 80%. Fetches metrics from backend.getStorageUsage() and backend.getAvailableCapacity(). Use the generated image at frontend/public/assets/generated/storage-bg.dim_800x400.png as a decorative background element in the dashboard header."
+        },
+        {
+          "path": "frontend/src/hooks/useStorageMetrics.ts",
+          "operation": "create",
+          "description": "Create custom hook for fetching and managing storage metrics including usage, capacity, and calculated percentage. Calls backend.getStorageUsage() and backend.getAvailableCapacity() with auto-refresh capability."
+        },
+        {
+          "path": "frontend/src/pages/Documents.tsx",
+          "operation": "modify",
+          "description": "Add StorageDashboard component to the documents page header to display storage metrics alongside the document list."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Design a clean, modern interface with a distinctive visual theme that emphasizes organization and efficiency",
+      "acceptanceCriteria": [
+        "Visual design conveys organization and data management",
+        "Color palette and typography are consistent throughout",
+        "Layout supports easy document browsing and management",
+        "Interface feels modern and professional"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Update global styles with a professional color palette emphasizing organization (blues, grays, whites). Define CSS custom properties for primary colors, backgrounds, borders, and text. Apply consistent typography using system font stack with clear hierarchy."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Extend Tailwind configuration with custom color palette for document management theme including primary, secondary, accent, and semantic colors (success, warning, danger). Configure custom spacing and border radius for consistent layout."
+        },
+        {
+          "path": "frontend/src/components/Layout.tsx",
+          "operation": "create",
+          "description": "Create layout component with consistent header, navigation, and content area. Header includes app title 'Smart Document Store' with navigation links to Documents and Upload pages. Applies global styling and spacing conventions."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wrap all routes with Layout component to ensure consistent visual theme and navigation across all pages."
+        }
+      ]
+    }
+  ]
+}

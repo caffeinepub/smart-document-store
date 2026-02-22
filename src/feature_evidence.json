@@ -1,0 +1,114 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-create-document-upload-interface-with-file-size-validation-and-progress-indication",
+      "featureTitle": "Create document upload interface with file size validation and progress indication",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/DocumentUpload.tsx",
+        "frontend/src/hooks/useDocumentUpload.ts",
+        "frontend/src/pages/Upload.tsx"
+      ],
+      "components": [
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-document-listing-view-with-search-and-filtering-capabilities",
+      "featureTitle": "Build document listing view with search and filtering capabilities",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/DocumentCard.tsx",
+        "frontend/src/components/DocumentList.tsx",
+        "frontend/src/hooks/useDocuments.ts",
+        "frontend/src/pages/Documents.tsx"
+      ],
+      "components": [
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-document-retrieval-and-download-functionality",
+      "featureTitle": "Implement document retrieval and download functionality",
+      "files": [
+        "frontend/src/components/DocumentCard.tsx",
+        "frontend/src/hooks/useDocumentDownload.ts",
+        "frontend/src/utils/fileHelpers.ts"
+      ],
+      "components": [
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-storage-monitoring-dashboard-showing-current-usage-and-available-capacity",
+      "featureTitle": "Add storage monitoring dashboard showing current usage and available capacity",
+      "files": [
+        "frontend/src/components/StorageDashboard.tsx",
+        "frontend/src/hooks/useStorageMetrics.ts",
+        "frontend/src/pages/Documents.tsx"
+      ],
+      "components": [
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-design-a-clean-modern-interface-with-a-distinctive-visual-theme-that-emphasizes-organization-and-efficiency",
+      "featureTitle": "Design a clean, modern interface with a distinctive visual theme that emphasizes organization and efficiency",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/Layout.tsx",
+        "frontend/src/index.css",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "frontend/src/App.tsx": "Main application component with TanStack Router setup, defining routes for documents list (/) and upload (/upload) pages wrapped in a Layout component.",
+  "frontend/src/components/Layout.tsx": "Layout wrapper component providing consistent header with navigation, main content area, and footer with branding across all pages.",
+  "frontend/src/pages/Documents.tsx": "Documents page component that displays the storage dashboard and document list together.",
+  "frontend/src/pages/Upload.tsx": "Upload page component with back navigation and document upload interface.",
+  "frontend/src/components/StorageDashboard.tsx": "Storage metrics dashboard displaying usage, capacity, percentage with visual progress bar, warning indicators, and decorative background image.",
+  "frontend/src/components/DocumentList.tsx": "Document list component with search, sort functionality, and grid display of document cards with loading and empty states.",
+  "frontend/src/components/DocumentCard.tsx": "Individual document card component displaying document icon, name, size, and download button with loading state.",
+  "frontend/src/components/DocumentUpload.tsx": "Document upload component with drag-and-drop support, file selection, upload progress tracking, success/error feedback, and auto-redirect on success.",
+  "frontend/src/hooks/useQueries.ts": "Placeholder file for React Query hooks (actual hooks are organized in separate files per implementation plan).",
+  "frontend/src/hooks/useDocuments.ts": "Custom React Query hook for fetching all documents from the backend with loading and error states.",
+  "frontend/src/hooks/useStorageMetrics.ts": "Custom React Query hook for fetching storage usage and capacity metrics with auto-refresh every 10 seconds and percentage calculation.",
+  "frontend/src/hooks/useDocumentUpload.ts": "Custom hook managing document upload state, file validation (10MB limit), ExternalBlob creation with progress tracking, and backend integration.",
+  "frontend/src/hooks/useDocumentDownload.ts": "Custom hook for downloading documents by fetching bytes from ExternalBlob and triggering browser download.",
+  "frontend/src/utils/fileHelpers.ts": "Utility functions for formatting file sizes in human-readable format and triggering browser downloads with proper TypeScript type handling and cleanup.",
+  "frontend/src/index.css": "Global styles with professional blue-slate OKLCH color palette for document management, supporting light and dark modes with custom animations.",
+  "frontend/tailwind.config.js": "Tailwind configuration with extended color system, custom fonts (Inter, JetBrains Mono), border radius, shadows, and animations for the document store theme."
+}

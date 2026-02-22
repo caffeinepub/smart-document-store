@@ -1,0 +1,72 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "Document storage system that manages storage efficiently without filling up",
+  "architectural_notes": [
+    "Design storage system to prevent storage capacity issues"
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- Document icon illustration in modern style (document-icon.dim_128x128.png)\n- Storage meter background graphic showing digital space theme (storage-bg.dim_800x400.png)",
+  "existing_features": [
+    {
+      "id": "feature-create-document-upload-interface-with-file-size-validation-and-progress-indication",
+      "title": "Create document upload interface with file size validation and progress indication",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-document-listing-view-with-search-and-filtering-capabilities",
+      "title": "Build document listing view with search and filtering capabilities",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-document-retrieval-and-download-functionality",
+      "title": "Implement document retrieval and download functionality",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-storage-monitoring-dashboard-showing-current-usage-and-available-capacity",
+      "title": "Add storage monitoring dashboard showing current usage and available capacity",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-design-a-clean-modern-interface-with-a-distinctive-visual-theme-that-emphasizes-organization-and-efficiency",
+      "title": "Design a clean, modern interface with a distinctive visual theme that emphasizes organization and efficiency",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Create document storage system with efficient storage management",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Implement backend document storage with chunking or compression to prevent storage overflow",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "status": "pending"
+    }
+  ],
+  "projectName": "Smart Document Store",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}
